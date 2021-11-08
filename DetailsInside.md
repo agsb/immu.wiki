@@ -35,7 +35,7 @@ Usually
     parameters : is a list of references or a sequence of machine code
 
 the classic indirect thread code
-
+```
 classic format
 
 defword:  ; a NEST and a UNNEST in all compound words
@@ -47,7 +47,7 @@ defcode:  ; a self reference and a EXIT (macro NEXT) in all primitives
 +------+---+---+---+---+---------+-self--+-------+-------+------+
 | LINK | 3 | D | U | P | to self | code  | code  | code  | EXIT |
 +------+---+---+---+---+---------+-------+-------+-------+------+
-
+```
 The operations of a classic indirect thread code inner interpreter, in non optimized pseudo code, are :
 
 NEXT: 
@@ -76,7 +76,7 @@ Also in optimized codes, NEXT is executed two times, and is placed between UNNES
 A proposal for extended indirect thread code
 
 "Forth is free to reinvent the wheel, and I think that is a marvelous concept. No one should ever be afraid to reinvent the wheel, and we do it every day.", Chuck Moore, https://www.youtube.com/watch?v=xoyDNIcnpgc&t=9051s
-
+```
 proposed format
 
 defword:  ; only a UNNEST, (where did NEST go ?)
@@ -88,7 +88,7 @@ defcode:  ; a NULL and a jump, (where did self reference go ?)
 +-------+---+---+---+---+------+------+------+------+-----------+
 | LINK  | 3 | D | U | P | NULL | code | code | code | jump link |
 +-------+---+---+---+---+------+------+-------+-----+-----------+
-
+```
 The operations of a extended indirect thread code inner interpreter, in non optimized pseudo code, are :
 
 NEXT: 
