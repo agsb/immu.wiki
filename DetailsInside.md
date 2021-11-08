@@ -1,9 +1,10 @@
-An immutable Forth
+# An immutable Forth
 
 An implementation of Forth with inner interpreter using extended indirect thread code and a dictionary made of machine independent vocabularies.
 
 Only the inner interpreter and vocabularies related to systems, drives and primitives are machine dependent.
-the inner interpreter
+
+## the inner interpreter
 
 “ : NEXT IP )+ W MOV W )+ ) JMP ; Now Forth was complete. And I knew it.”, Charles H. Moore, “Forth - The Early Years”
 
@@ -12,7 +13,8 @@ The inner interpreter is Forth's heartbeat.
 It casts virtual machine magic by translating coded sequences into algorithms that transform the information.
 
 These encoded sequences are preserved in a dictionary as words, made up of name and code tuples.
-the dictionary
+
+## the dictionary
 
 The dictionary is a table, with a linked list of vocabularies, with linked lists of words, where words are tuples, made up of
 
@@ -34,7 +36,7 @@ Usually
 
     parameters : is a list of references or a sequence of machine code
 
-the classic indirect thread code
+## the classic indirect thread code
 ```
 classic format
 
@@ -73,7 +75,8 @@ All compound words, does two jumps and a call with return.
 All primitive words does three jumps.
 
 Also in optimized codes, NEXT is executed two times, and is placed between UNNEST and NEST.
-A proposal for extended indirect thread code
+
+## A proposal for extended indirect thread code
 
 "Forth is free to reinvent the wheel, and I think that is a marvelous concept. No one should ever be afraid to reinvent the wheel, and we do it every day.", Chuck Moore, https://www.youtube.com/watch?v=xoyDNIcnpgc&t=9051s
 ```
@@ -115,7 +118,7 @@ JUMP:
 LINK: 
   Execute NEXT
 
-"Explain all that", said the Mock Turtle.“, Lewis Carol, "Alice's Adventures in Wonderland"
+## "Explain all that", said the Mock Turtle.“, Lewis Carol, "Alice's Adventures in Wonderland"
 
 The code above only executes jumps when references to primitives words, marked with a NULL reference.
 
@@ -124,7 +127,8 @@ All composite word references are directly, placed and removed, onto the return 
 Uses jump and link, as call model, as modern RISC-V processors does.
 
 Does just a compare per Forth word, to decide if executes a NEST or a JUMP.
-More with less
+
+## More with less
 
 "An interpreter can be reduced to a switch-case structure contained within a loop.", Ken Boak, https://github.com/monsonite/MINT
 
@@ -141,7 +145,7 @@ case WR of
   etc.    All Executes as "inline", no calls
 Execute Link
 
-the New Dictionary
+## the New Dictionary
 
 A Dictionary with vocabularies that could be:
 
@@ -163,7 +167,7 @@ just routines coded for specific environments,
 
 adaptable development for diverse situations.    
 
-What more ?
+## What more ?
 
 How to:
     
@@ -177,7 +181,7 @@ How to:
     
     Manage the linked vocabularies ?
 
-Conclusion
+## Conclusion
 
 I see Forth as a model of the RNA-DNA type. The inner interpreter acts as RNA and vocabularies acts as DNA.
 
@@ -188,7 +192,8 @@ Some information produces recipes, sequences of algorithms encoded by references
 And it can grow, incorporating these recipes and maybe, perhaps, creating recipes as well.
 
 The proposed small change allows these compiled recipes to be shared as executables inside Forth virtual machines.
-and that could be an immu( )table Forth.
+
+## and that could be an immu( )table Forth.
 
 /* 
 basic RISCV, Using R32I, 32 bits cell,
@@ -230,7 +235,7 @@ _jump:  // jump
     addi s6, s6, CELL
     jalr zero, s9, 0
 
-bibliography
+## bibliography
 
 “http://worrydream.com/refs/Moore - Forth - The Early Years.pdf”
 
@@ -251,7 +256,8 @@ bibliography
 “https://muforth.nimblemachines.com/call-versus-branch-and-link/”
 
 “https://riscv.org/specifications/”
-Disclaimer
+
+## Disclaimer
 
 /*
 
